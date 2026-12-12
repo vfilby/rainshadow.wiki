@@ -11,7 +11,7 @@ You can use it from a terminal client, a macOS app, an iOS app, or an Android ap
 
 | Platform | Latest version | Download |
 |---|---|---|
-| macOS 13 or later, Apple silicon and Intel | 0.2.28, released December 12, 2026 | [rainshadow-0.2.28-macos-universal.dmg](https://github.com/vfilby/rainshadow/releases/download/v0.2.28/rainshadow-0.2.28-macos-universal.dmg) |
+| macOS 13 or later, Apple silicon and Intel | 0.2.29, released December 12, 2026 | [rainshadow-0.2.29-macos-universal.dmg](https://github.com/vfilby/rainshadow/releases/download/v0.2.29/rainshadow-0.2.29-macos-universal.dmg) |
 | Android 7.0 or later, phones and tablets | 0.2.28, released December 12, 2026 | [rainshadow-0.2.28-android.apk](https://github.com/vfilby/rainshadow/releases/download/v0.2.28/rainshadow-0.2.28-android.apk) |
 | Terminal client (macOS and Linux) | Homebrew | `brew tap vfilby/rainshadow https://github.com/vfilby/rainshadow.git && brew install rainshadow` |
 | iOS 17 or later | Not published | [Build from source](Build-from-source) |
