@@ -93,8 +93,8 @@ create networks, and only members can write to them.
 
    The server listens on `127.0.0.1:7878` on the host.
 1. Point your reverse proxy or tunnel at `127.0.0.1:7878`.
-1. Turn off the proxy's access log for this site, or at least don't log request paths. Paths
-   contain mailbox IDs, and an access log would pair them with client IP addresses.
+1. Turn off the proxy's access log for this site, or at least don't log request paths. See
+   [Keep request paths out of proxy logs](#keep-request-paths-out-of-proxy-logs).
 
 **Note:** a service that terminates TLS for you, such as a Cloudflare tunnel, sees every
 client's IP address and when it polls which mailbox, and on every write it sees the network's
@@ -103,9 +103,88 @@ can't read messages or forge valid commits. Tailscale Funnel passes TLS through 
 sidecar instead, so prefer it when you can. Cloudflare Access can't front the relay, because
 rainshadow clients aren't browsers.
 
+### Keep request paths out of proxy logs
+
+Mailbox IDs and network IDs are part of request paths, for example
+`/v2/mailbox/<id>?after=12`. The server itself never logs them: its request handling has no
+access log, and object IDs appear only at debug level behind `--debug-log-ids`. Whatever
+terminates TLS in front of it is a different matter. A default access log records the full
+path next to the client's IP address and the time, which is exactly the pairing the design
+avoids (SPEC §6.5). Until clients move the IDs out of the path (tracked as
+[issue #9](https://github.com/vfilby/rainshadow/issues/9)), configure the proxy so that it
+keeps no paths.
+
+**Caddy.** Caddy has no access log unless you turn one on, so the simplest option is not to.
+If you want a log for errors and status codes, delete the request URI from it:
+
+```caddyfile
+rainshadow.example.net {
+    reverse_proxy 127.0.0.1:7878
+    log {
+        output file /var/log/caddy/rainshadow.log
+        format filter {
+            request>uri delete
+            request>headers>Authorization delete
+        }
+    }
+}
+```
+
+**nginx.** nginx logs `$request` (method, path and query) by default. Either turn the log off
+for this server block, or use a format without `$request`, `$request_uri`, `$uri` or `$args`:
+
+```nginx
+log_format rainshadow_nopath '$remote_addr $time_local $status $request_method $body_bytes_sent';
+
+server {
+    server_name rainshadow.example.net;
+    # Either:
+    access_log off;
+    # Or, to keep status codes without paths:
+    # access_log /var/log/nginx/rainshadow.log rainshadow_nopath;
+    location / {
+        proxy_pass http://127.0.0.1:7878;
+    }
+}
+```
+
+**Cloudflare.** Cloudflare records request paths in its own logs (Logpush, Instant Logs, the
+dashboard's analytics and security events) by default, and you don't control that retention
+the way you control a local log file. If you front the server with a Cloudflare tunnel, treat
+Cloudflare as a party that sees which mailbox each client IP polls and when.
+
 ## Run the server without Docker
 
-The Homebrew formula installs `rainshadow-server` with the terminal client:
+Docker is the recommended setup. Without it, you can run the same binary directly.
+
+### Run the binary on Linux
+
+Every release includes `rainshadow-server` for Linux in the same tarball as the terminal
+client, `rainshadow-X.Y.Z-linux-x86_64.tar.gz` or `rainshadow-X.Y.Z-linux-aarch64.tar.gz`.
+The binary is statically linked and needs nothing else installed. To download and check it,
+see [Getting started](Getting-started#linux).
+
+```sh
+tar xzf rainshadow-X.Y.Z-linux-x86_64.tar.gz
+sudo install -m 755 rainshadow-server /usr/local/bin
+rainshadow-server --listen 127.0.0.1:7878 --db /var/lib/rainshadow/rainshadow.db
+```
+
+The binary takes the same settings as the container, as flags or as environment variables:
+`--listen` or `RAINSHADOW_LISTEN`, and `--db` or `RAINSHADOW_DB`. See the
+[Configuration reference](#configuration-reference). Unlike the image, it listens on
+`127.0.0.1:7878` and writes `rainshadow.db` in the current directory unless you tell it
+otherwise.
+
+Clients still need HTTPS. Choose one of the options in [Before you begin](#before-you-begin):
+Tailscale, for example with `tailscale serve --bg 7878`; your own reverse proxy; or
+`--tls-cert` and `--tls-key`. To keep the server running, write a systemd unit for it, or
+use the container instead.
+
+### Install with Homebrew
+
+The Homebrew formula installs `rainshadow-server` with the terminal client, on macOS and
+Linux:
 
 ```sh
 brew tap vfilby/rainshadow https://github.com/vfilby/rainshadow.git
@@ -115,12 +194,6 @@ brew services start rainshadow
 
 The service listens on `127.0.0.1:7878` with its database in Homebrew's `var/rainshadow`
 directory. Put TLS in front of it, for example with `tailscale serve --bg 7878`.
-
-To run the binary directly:
-
-```sh
-rainshadow-server --listen 127.0.0.1:7878 --db /var/lib/rainshadow/rainshadow.db
-```
 
 For anything long-running, the container image is the supported setup.
 
@@ -247,8 +320,11 @@ working. Each member runs this once in any client:
 /server move <old URL> <new URL>
 ```
 
-The client checks that the new address is the same server and accepts each network's write key
-before it moves anything.
+The client checks that the new address is the same server before it moves anything: it asks
+`POST /v2/n/{net}/key/probe` whether the server knows each network's write key, sending a hash
+of the key rather than the key. Update the server before members run the command. A server
+from before this endpoint can't answer, and clients then refuse to move unless the member adds
+`--force`, which sends the keys the old way.
 
 ## Try it on a local network
 
