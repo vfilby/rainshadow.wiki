@@ -6,6 +6,23 @@ You can use it from a terminal client, a macOS app, an iOS app, or an Android ap
 
 **Note:** rainshadow is a prototype. It hasn't had an external security audit.
 
+<!-- downloads:start -->
+## Download the apps
+
+| Platform | Latest version | Download |
+|---|---|---|
+| macOS 13 or later, Apple silicon and Intel | 0.2.16, released December 12, 2026 | [rainshadow-0.2.16-macos-universal.dmg](https://github.com/vfilby/rainshadow/releases/download/v0.2.16/rainshadow-0.2.16-macos-universal.dmg) |
+| Android 7.0 or later, phones and tablets | 0.2.21, released December 12, 2026 | [rainshadow-0.2.21-android.apk](https://github.com/vfilby/rainshadow/releases/download/v0.2.21/rainshadow-0.2.21-android.apk) |
+| Terminal client (macOS and Linux) | Homebrew | `brew tap vfilby/rainshadow https://github.com/vfilby/rainshadow.git && brew install rainshadow` |
+| iOS 17 or later | Not published | [Build from source](Build-from-source) |
+
+To install the Android app on a phone or tablet, scan this code with its camera:
+
+<img src="images/android-download.png" width="180" alt="QR code that downloads the latest Android app">
+
+Before you install, see [Getting started](Getting-started#install-a-client): the macOS app needs one extra step on first launch, and you can check the Android app's signature. Every release is listed on the [releases page](https://github.com/vfilby/rainshadow/releases).
+<!-- downloads:end -->
+
 ## Use rainshadow
 
 - [Getting started](Getting-started): install a client and join or create your first network.
