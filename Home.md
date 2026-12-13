@@ -11,10 +11,10 @@ You can use it from a terminal client, a desktop app for macOS, Windows, and Lin
 
 | Platform | Latest version | Download |
 |---|---|---|
-| macOS 13 or later, Apple silicon and Intel | 0.2.60, released December 12, 2026 | [rainshadow-0.2.60-macos-universal.dmg](https://github.com/vfilby/rainshadow/releases/download/v0.2.60/rainshadow-0.2.60-macos-universal.dmg) |
-| Windows 10 or later, 64-bit | 0.2.60, released December 12, 2026 | [installer (.exe)](https://github.com/vfilby/rainshadow/releases/download/v0.2.60/rainshadow-0.2.60-windows-x86_64-setup.exe), [.msi](https://github.com/vfilby/rainshadow/releases/download/v0.2.60/rainshadow-0.2.60-windows-x86_64.msi) |
-| Android 7.0 or later, phones and tablets | 0.2.60, released December 12, 2026 | [rainshadow-0.2.60-android.apk](https://github.com/vfilby/rainshadow/releases/download/v0.2.60/rainshadow-0.2.60-android.apk) |
-| Linux, terminal client and server | 0.2.60, released December 12, 2026 | [x86_64](https://github.com/vfilby/rainshadow/releases/download/v0.2.60/rainshadow-0.2.60-linux-x86_64.tar.gz), [aarch64](https://github.com/vfilby/rainshadow/releases/download/v0.2.60/rainshadow-0.2.60-linux-aarch64.tar.gz) |
+| macOS 13 or later, Apple silicon and Intel | 0.2.62, released December 13, 2026 | [rainshadow-0.2.62-macos-universal.dmg](https://github.com/vfilby/rainshadow/releases/download/v0.2.62/rainshadow-0.2.62-macos-universal.dmg) |
+| Windows 10 or later, 64-bit | 0.2.62, released December 13, 2026 | [installer (.exe)](https://github.com/vfilby/rainshadow/releases/download/v0.2.62/rainshadow-0.2.62-windows-x86_64-setup.exe), [.msi](https://github.com/vfilby/rainshadow/releases/download/v0.2.62/rainshadow-0.2.62-windows-x86_64.msi) |
+| Android 7.0 or later, phones and tablets | 0.2.62, released December 13, 2026 | [rainshadow-0.2.62-android.apk](https://github.com/vfilby/rainshadow/releases/download/v0.2.62/rainshadow-0.2.62-android.apk) |
+| Linux, terminal client and server | 0.2.62, released December 13, 2026 | [x86_64](https://github.com/vfilby/rainshadow/releases/download/v0.2.62/rainshadow-0.2.62-linux-x86_64.tar.gz), [aarch64](https://github.com/vfilby/rainshadow/releases/download/v0.2.62/rainshadow-0.2.62-linux-aarch64.tar.gz) |
 | Terminal client (macOS and Linux) | Homebrew | `brew tap vfilby/rainshadow https://github.com/vfilby/rainshadow.git && brew install rainshadow` |
 | iOS 17 or later | Not published | [Build from source](Build-from-source) |
 
