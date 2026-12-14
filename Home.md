@@ -15,7 +15,7 @@ You can use it from a terminal client, a desktop app for macOS, Windows, and Lin
 | Windows 10 or later, 64-bit | 0.2.84, released December 14, 2026 | [installer (.exe)](https://github.com/vfilby/rainshadow/releases/download/v0.2.84/rainshadow-0.2.84-windows-x86_64-setup.exe), [.msi](https://github.com/vfilby/rainshadow/releases/download/v0.2.84/rainshadow-0.2.84-windows-x86_64.msi) |
 | Linux desktop, x86_64 | 0.2.84, released December 14, 2026 | [AppImage](https://github.com/vfilby/rainshadow/releases/download/v0.2.84/rainshadow-0.2.84-linux-x86_64.AppImage), [.deb](https://github.com/vfilby/rainshadow/releases/download/v0.2.84/rainshadow-0.2.84-linux-amd64.deb) |
 | Android 7.0 or later, phones and tablets | 0.2.84, released December 14, 2026 | [rainshadow-0.2.84-android.apk](https://github.com/vfilby/rainshadow/releases/download/v0.2.84/rainshadow-0.2.84-android.apk) |
-| Linux, terminal client and server | 0.2.81, released December 14, 2026 | [x86_64](https://github.com/vfilby/rainshadow/releases/download/v0.2.81/rainshadow-0.2.81-linux-x86_64.tar.gz), [aarch64](https://github.com/vfilby/rainshadow/releases/download/v0.2.81/rainshadow-0.2.81-linux-aarch64.tar.gz) |
+| Linux, terminal client and server | 0.2.84, released December 14, 2026 | [x86_64](https://github.com/vfilby/rainshadow/releases/download/v0.2.84/rainshadow-0.2.84-linux-x86_64.tar.gz), [aarch64](https://github.com/vfilby/rainshadow/releases/download/v0.2.84/rainshadow-0.2.84-linux-aarch64.tar.gz) |
 | Terminal client (macOS and Linux) | Homebrew | `brew tap vfilby/rainshadow https://github.com/vfilby/rainshadow.git && brew install rainshadow` |
 | iOS 17 or later | Not published | [Build from source](Build-from-source) |
 
