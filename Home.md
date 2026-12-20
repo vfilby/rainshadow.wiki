@@ -11,7 +11,7 @@ You can use it from a terminal client, a desktop app for macOS, Windows, and Lin
 
 | Platform | Latest version | Download |
 |---|---|---|
-| macOS 13 or later, Apple silicon and Intel | 0.2.116, released December 18, 2026 | [rainshadow-0.2.116-macos-universal.dmg](https://github.com/vfilby/rainshadow/releases/download/v0.2.116/rainshadow-0.2.116-macos-universal.dmg) |
+| macOS 13 or later, Apple silicon and Intel | 0.2.125, released December 20, 2026 | [rainshadow-0.2.125-macos-universal.dmg](https://github.com/vfilby/rainshadow/releases/download/v0.2.125/rainshadow-0.2.125-macos-universal.dmg) |
 | Windows 10 or later, 64-bit | 0.2.125, released December 20, 2026 | [installer (.exe)](https://github.com/vfilby/rainshadow/releases/download/v0.2.125/rainshadow-0.2.125-windows-x86_64-setup.exe), [.msi](https://github.com/vfilby/rainshadow/releases/download/v0.2.125/rainshadow-0.2.125-windows-x86_64.msi) |
 | Linux desktop, x86_64 | 0.2.125, released December 20, 2026 | [AppImage](https://github.com/vfilby/rainshadow/releases/download/v0.2.125/rainshadow-0.2.125-linux-x86_64.AppImage), [.deb](https://github.com/vfilby/rainshadow/releases/download/v0.2.125/rainshadow-0.2.125-linux-amd64.deb) |
 | Android 7.0 or later, phones and tablets | 0.2.125, released December 20, 2026 | [rainshadow-0.2.125-android.apk](https://github.com/vfilby/rainshadow/releases/download/v0.2.125/rainshadow-0.2.125-android.apk) |
